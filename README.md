@@ -183,5 +183,3 @@ The research log documents the investigation's hypotheses, computational decisio
 
 ---
 
-**Language:** Python  
-**Domain:** Computational quantum many-body physics
