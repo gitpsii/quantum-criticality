@@ -364,6 +364,8 @@ The numerical work used Python, NumPy, SciPy, Matplotlib and Pandas. Pytest was 
 
 The implementation was organised into reusable source modules, separate experiment scripts and test files. Numerical outputs were stored separately from the figures generated from them.
 
+The numerical outputs are retained in the repository under `results/data/`, while the corresponding plots are stored under `results/figures/`. The CSV files preserve the numerical values used in the analysis, allowing the reported tables and plots to be checked independently. The figures included in this report are reproduced from these stored numerical results.
+
 ---
 
 ## 6. Validation and Convergence
@@ -502,6 +504,10 @@ The numerical curves become progressively closer for larger chains. This is cons
 
 The ground-state energy curves do not show a sharp transition for the finite sizes investigated. The energy alone is therefore not the most useful quantity for identifying the critical point in these finite systems.
 
+The numerical data used for this comparison are available in the
+[results/data directory](../results/data/). The corresponding plots
+are available in the [figures directory](figures/).
+
 ### 7.2 Parity gap across the phase transition
 
 The parity gap was examined below, at and above the critical field.
@@ -513,6 +519,9 @@ At $g=1$, the gap decreases with system size, as expected for a critical system.
 Above the transition, $g>1$, the gap approaches a finite value rather than continuing to vanish.
 
 The numerical results therefore show the expected qualitative distinction between the three regimes.
+
+The numerical values underlying the parity-gap comparison are available
+in the [project data directory](../results/data/).
 
 ### 7.3 Critical gap scaling
 
@@ -539,6 +548,16 @@ was calculated.
 | 12 | 3.01394494 | 0.12764772 |
 | 14 | 3.03177888 | 0.10981377 |
 | 16 | 3.04524261 | 0.09635004 |
+
+![Critical gap scaling](figures/critical_gap_scaling.png)
+
+*Figure 1. Finite-size scaling of the critical parity gap. The scaled quantity
+$N\Delta_P/J$ approaches the predicted limiting value $\pi$ as the chain
+length increases.*
+
+The numerical data used to generate this figure are retained in
+[results/data](../results/data/), allowing the plotted values to be
+checked independently.
 
 The predicted limiting value is
 
@@ -609,6 +628,11 @@ The correction fit describes the available data more closely. Its leading coeffi
 
 This supports the interpretation that the deviation from the leading scaling law is partly due to finite-size corrections. The fit should not, however, be treated as an independent proof of the exact asymptotic coefficient.
 
+The data used for the finite-size fits are available in
+[results/data](../results/data/). These include the numerical gap
+values used to compare the pure power-law and correction-to-scaling
+models.
+
 ### 7.5 Ground-state entanglement
 
 The entanglement entropy was calculated from the reduced density matrix of a subsystem.
@@ -636,6 +660,10 @@ This is higher than the theoretical prediction.
 The discrepancy has not been resolved, so the fitted coefficient should not be used as a reliable estimate of the central charge. Possible sources of the difference include finite-size effects, the fitting range and details of the subsystem and entropy calculations.
 
 The entropy results are therefore useful for examining the finite-size behaviour of the ground state, but they do not yet provide a quantitatively satisfactory extraction of the conformal-field-theory coefficient.
+
+The entanglement results are retained with the other numerical outputs
+in [results/data](../results/data/). The corresponding plots can be
+found in the [report figures directory](figures/).
 
 ---
 
