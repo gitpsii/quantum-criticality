@@ -1,0 +1,4 @@
+N,numerical_energy,theoretical_energy,error,ground_state_degeneracy
+4,-3.0,-3.0,0.0,2
+6,-5.0,-5.0,0.0,2
+8,-7.0,-7.0,0.0,2
