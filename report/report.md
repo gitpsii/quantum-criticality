@@ -372,7 +372,7 @@ The numerical calculations were checked against analytical results and independe
 
 ### 6.1 Two-spin analytical check
 
-For $N=2$, the Hamiltonian is
+For a system of two spins ($N=2$), the Hamiltonian is
 
 $$
 H=-J\sigma_1^z\sigma_2^z-gJ(\sigma_1^x+\sigma_2^x).
@@ -381,20 +381,24 @@ $$
 The four analytical eigenvalues are
 
 $$
-\boxed{
-E=
-\left\{
--J\sqrt{1+4g^2},
--J,
-J,
-J\sqrt{1+4g^2}
-\right\}.
-}
+E_1=-J\sqrt{1+4g^2},
 $$
 
-The numerical spectrum agrees with these eigenvalues. At $g=0$, the ground state is two-fold degenerate, as expected.
+$$
+E_2=-J,
+$$
 
-This provides a direct check of the Hamiltonian construction and eigensolver for the smallest non-trivial chain.
+$$
+E_3=J,
+$$
+
+$$
+E_4=J\sqrt{1+4g^2}.
+$$
+
+The numerical eigenvalues agree with these analytical expressions. At $g=0$, the ground-state energy is $-J$ and is two-fold degenerate, as expected.
+
+This comparison provides a direct check of the Hamiltonian construction and eigensolver for the smallest non-trivial chain.
 
 ### 6.2 Zero-field limit
 
