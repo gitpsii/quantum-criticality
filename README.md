@@ -145,6 +145,10 @@ quantum-criticality/
 ├── results/
 │   ├── data/
 │   └── figures/
+├── report/
+│   ├── report.md/
+│   ├── figures/
+│   └── references.md/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
