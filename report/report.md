@@ -358,7 +358,7 @@ $$
 
 Comparing the fits helps assess how strongly finite-size effects influence the apparent scaling exponent.
 
-### 5.6 Software
+### 5.6 Software and data organisation
 
 The numerical work used Python, NumPy, SciPy, Matplotlib and Pandas. Pytest was used for automated testing.
 
@@ -402,6 +402,10 @@ The numerical eigenvalues agree with these analytical expressions. At $g=0$, the
 
 This comparison provides a direct check of the Hamiltonian construction and eigensolver for the smallest non-trivial chain.
 
+![Two-spin energy spectrum](figures/two_spin_energy_spectrum.png)
+
+*Figure 1. Energy spectrum of the two-spin system as a function of transverse-field strength. The numerical eigenvalues can be compared with the analytical expressions.*
+
 ### 6.2 Zero-field limit
 
 At $g=0$, only the Ising interaction remains:
@@ -426,6 +430,8 @@ For $J=1$, the numerical results reproduce the expected energies:
 | 6 | -5 | -5 |
 | 8 | -7 | -7 |
 
+The numerical values are available in [`zero_field_validation.csv`](../results/data/zero_field_validation.csv).
+
 ### 6.3 Strong-field limit
 
 When $g$ is large, the transverse-field term dominates:
@@ -446,6 +452,8 @@ The remaining difference is expected because the estimate neglects the contribut
 
 The numerical results approach the leading-order expression as the field strength increases.
 
+The corresponding numerical values are available in [`strong_field_validation.csv`](../results/data/strong_field_validation.csv).
+
 ### 6.4 Dense and sparse diagonalisation
 
 For smaller systems, the sparse eigensolver was compared with dense diagonalisation.
@@ -453,6 +461,8 @@ For smaller systems, the sparse eigensolver was compared with dense diagonalisat
 The ground-state energies agreed to numerical precision. Across the tested cases, the absolute differences were approximately between $10^{-15}$ and $10^{-14}$.
 
 This comparison provides an independent check of the sparse calculations for the system sizes and parameters tested.
+
+The comparison data are available in [`dense_sparse_comparison.csv`](../results/data/dense_sparse_comparison.csv).
 
 ### 6.5 Eigenvector checks
 
@@ -473,6 +483,8 @@ $$
 The tested eigenvectors had norms equal to unity within numerical precision. Their residual norms were approximately between $5\times10^{-15}$ and $4\times10^{-14}$.
 
 These small residuals indicate that the computed eigenpairs satisfy the numerical eigenvalue equation accurately.
+
+The recorded checks are available in [`eigenvector_validation.csv`](../results/data/eigenvector_validation.csv).
 
 ### 6.6 Automated tests
 
@@ -504,9 +516,11 @@ The numerical curves become progressively closer for larger chains. This is cons
 
 The ground-state energy curves do not show a sharp transition for the finite sizes investigated. The energy alone is therefore not the most useful quantity for identifying the critical point in these finite systems.
 
-The numerical data used for this comparison are available in the
-[results/data directory](../results/data/). The corresponding plots
-are available in the [figures directory](figures/).
+![Ground-state energy for different system sizes](figures/system_size_comparison.png)
+
+*Figure 2. Ground-state energy as a function of transverse-field strength for different chain lengths.*
+
+The numerical data used for this comparison are available in [`critical_finite_size_data.csv`](../results/data/critical_finite_size_data.csv).
 
 ### 7.2 Parity gap across the phase transition
 
@@ -520,8 +534,15 @@ Above the transition, $g>1$, the gap approaches a finite value rather than conti
 
 The numerical results therefore show the expected qualitative distinction between the three regimes.
 
-The numerical values underlying the parity-gap comparison are available
-in the [project data directory](../results/data/).
+![Parity gap across the phase transition](figures/parity_gap.png)
+
+*Figure 3. Parity gap as a function of transverse-field strength for different system sizes.*
+
+![Lowest excitation gap within the even sector](figures/even_sector_gap.png)
+
+*Figure 4. Lowest excitation gap within the even-parity sector. This is distinct from the parity gap between the lowest states of opposite parity.*
+
+The numerical values underlying the gap comparisons are available in [`energy_gap_data.csv`](../results/data/energy_gap_data.csv).
 
 ### 7.3 Critical gap scaling
 
@@ -549,15 +570,15 @@ was calculated.
 | 14 | 3.03177888 | 0.10981377 |
 | 16 | 3.04524261 | 0.09635004 |
 
-![Critical gap scaling](figures/critical_gap_scaling.png)
+![Critical parity gap versus system size](figures/critical_gap_vs_size.png)
 
-*Figure 1. Finite-size scaling of the critical parity gap. The scaled quantity
-$N\Delta_P/J$ approaches the predicted limiting value $\pi$ as the chain
-length increases.*
+*Figure 5. Critical parity gap as a function of system size. The gap decreases as the chain becomes longer.*
 
-The numerical data used to generate this figure are retained in
-[results/data](../results/data/), allowing the plotted values to be
-checked independently.
+![Log-log scaling of the critical parity gap](figures/critical_gap_loglog.png)
+
+*Figure 6. Log-log representation of the critical parity gap, used to examine its power-law dependence on system size.*
+
+The numerical data used to generate these figures are available in [`critical_gap_amplitude.csv`](../results/data/critical_gap_amplitude.csv).
 
 The predicted limiting value is
 
@@ -624,14 +645,19 @@ $$
 
 for the pure power-law fit.
 
+![Comparison of finite-size scaling fits](figures/scaling_correction_comparison.png)
+
+*Figure 7. Comparison of the pure power-law fit and the fit including a finite-size correction.*
+
+![Critical gap amplitude](figures/critical_gap_amplitude.png)
+
+*Figure 8. Scaled critical parity gap, illustrating its approach towards the predicted asymptotic amplitude.*
+
 The correction fit describes the available data more closely. Its leading coefficient is also close to $\pi$.
 
 This supports the interpretation that the deviation from the leading scaling law is partly due to finite-size corrections. The fit should not, however, be treated as an independent proof of the exact asymptotic coefficient.
 
-The data used for the finite-size fits are available in
-[results/data](../results/data/). These include the numerical gap
-values used to compare the pure power-law and correction-to-scaling
-models.
+The numerical values and fitting results are available in [`critical_gap_amplitude.csv`](../results/data/critical_gap_amplitude.csv).
 
 ### 7.5 Ground-state entanglement
 
@@ -657,13 +683,29 @@ $$
 
 This is higher than the theoretical prediction.
 
+![Entanglement entropy](figures/entanglement_entropy.png)
+
+*Figure 9. Ground-state entanglement entropy as a function of system size.*
+
+![Entanglement entropy scaling](figures/entanglement_scaling.png)
+
+*Figure 10. Finite-size scaling of the entanglement entropy at the critical point.*
+
 The discrepancy has not been resolved, so the fitted coefficient should not be used as a reliable estimate of the central charge. Possible sources of the difference include finite-size effects, the fitting range and details of the subsystem and entropy calculations.
 
 The entropy results are therefore useful for examining the finite-size behaviour of the ground state, but they do not yet provide a quantitatively satisfactory extraction of the conformal-field-theory coefficient.
 
-The entanglement results are retained with the other numerical outputs
-in [results/data](../results/data/). The corresponding plots can be
-found in the [report figures directory](figures/).
+The phase dependence of the entropy was also examined:
+
+![Entanglement entropy across the phases](figures/entanglement_phase_comparison.png)
+
+*Figure 11. Entanglement entropy across the ordered, critical and paramagnetic regimes.*
+
+![Logarithmic comparison of entanglement entropy across the phases](figures/entanglement_phase_comparison_log.png)
+
+*Figure 12. Logarithmic representation of the entanglement entropy across the different field regimes.*
+
+The numerical entropy data are available in [`entanglement_entropy_data.csv`](../results/data/entanglement_entropy_data.csv), while the phase-comparison data are available in [`entanglement_phase_comparison.csv`](../results/data/entanglement_phase_comparison.csv).
 
 ---
 
