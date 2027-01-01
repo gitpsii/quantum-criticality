@@ -180,6 +180,3 @@ python -m pytest -q
 Numerical datasets and generated figures are stored in `results/data/` and `results/figures/`, respectively.
 
 The research log documents the investigation's hypotheses, computational decisions, validation procedures and observations.
-
----
-
