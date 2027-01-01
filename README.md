@@ -1,5 +1,3 @@
-# quantum-criticality
-
 # Finite-Size Scaling and Quantum Entanglement at the Quantum Critical Point of the Transverse-Field Ising Chain
 
 A computational investigation of quantum phase transitions, energy-gap scaling and quantum entanglement in a one-dimensional spin chain.
@@ -14,32 +12,37 @@ The central objective is to examine how the low-energy spectrum and ground-state
 
 ## 2. Physical Model
 
-The system is described by the Hamiltonian:
+The system is described by the transverse-field Ising Hamiltonian:
 
-\[
+$$
 H=-J\sum_{i=1}^{N-1}\sigma_i^z\sigma_{i+1}^z
 -gJ\sum_{i=1}^{N}\sigma_i^x
-\]
+$$
 
-where \(N\) is the number of spins, \(J\) is the interaction strength and \(g\) is the dimensionless transverse-field parameter.
+where:
+
+- $N$ is the number of spins.
+- $J$ is the nearest-neighbour interaction strength.
+- $g$ is the dimensionless transverse-field parameter.
+- $\sigma_i^x$ and $\sigma_i^z$ are Pauli operators acting on spin $i$.
 
 The calculations primarily use open boundary conditions.
 
 The thermodynamic-limit critical point is:
 
-\[
-g_c=1.
-\]
+$$
+g_c=1
+$$
 
-The model exhibits an ordered phase for \(g<1\) and a paramagnetic phase for \(g>1\).
+The model exhibits an ordered phase for $g<1$ and a paramagnetic phase for $g>1$.
 
 ## 3. Computational Methods
 
-The Hamiltonian is constructed in the computational spin basis, whose dimension grows as:
+The Hamiltonian is constructed in the computational spin basis, whose dimension grows exponentially:
 
-\[
-\dim(\mathcal H)=2^N.
-\]
+$$
+\dim(\mathcal H)=2^N
+$$
 
 The project uses:
 
@@ -52,10 +55,10 @@ The project uses:
 
 The global spin-flip operator is:
 
-\[
+$$
 P=\prod_{i=1}^{N}\sigma_i^x,
-\qquad [H,P]=0.
-\]
+\qquad [H,P]=0
+$$
 
 This symmetry allows the Hamiltonian to be separated into even- and odd-parity sectors.
 
@@ -72,34 +75,39 @@ The investigation examines:
 
 ## 5. Numerical Findings
 
-**Critical energy-gap scaling**
+### Critical energy-gap scaling
 
 A power-law fit to the critical parity-sector splitting produced:
 
-\[
-\Delta_P(N)\propto N^{-\alpha},
-\qquad \alpha\approx0.9353.
-\]
+$$
+\Delta_P(N)\propto N^{-\alpha}
+$$
+
+with the fitted exponent:
+
+$$
+\alpha\approx0.9353
+$$
 
 A finite-size correction improved the fit over the investigated system sizes.
 
-**Critical-gap amplitude**
+### Critical-gap amplitude
 
 The scaled quantity
 
-\[
+$$
 Q(N)=\frac{N\Delta_P(N)}{J}
-\]
+$$
 
-was compared with the theoretical asymptotic amplitude \(\pi\).
+was compared with the theoretical asymptotic amplitude $\pi$.
 
-Its numerical value increased from approximately 2.7784 at \(N=4\) to 3.0452 at \(N=16\), approaching the theoretical value:
+Its numerical value increased from approximately 2.7784 at $N=4$ to 3.0452 at $N=16$, approaching the theoretical value:
 
-\[
-\pi\approx3.14159.
-\]
+$$
+\pi\approx3.14159
+$$
 
-**Ground-state entanglement**
+### Ground-state entanglement
 
 Entanglement entropy was investigated across the ordered, critical and paramagnetic regimes. The numerical results show distinct system-size dependencies in these regimes.
 
@@ -130,6 +138,8 @@ quantum-criticality/
 │   ├── 02_system_size_comparison.py
 │   └── ...
 ├── tests/
+│   ├── test_hamiltonian.py
+│   └── test_eigensolver.py
 ├── research/
 │   └── research_log.md
 ├── results/
@@ -161,7 +171,7 @@ Run an experiment:
 python -m experiments.10_critical_gap_amplitude
 ```
 
-Run the test suite:
+Run the automated test suite:
 
 ```bash
 python -m pytest -q
@@ -170,6 +180,8 @@ python -m pytest -q
 Numerical datasets and generated figures are stored in `results/data/` and `results/figures/`, respectively.
 
 The research log documents the investigation's hypotheses, computational decisions, validation procedures and observations.
+
+---
 
 **Language:** Python  
 **Domain:** Computational quantum many-body physics
